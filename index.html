@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angelina Vaganova</title>
+<meta name="description" content="Angelina Vaganova — software engineer and data analyst applying to MS programs in Computer Science and Data Science & AI. Research on ML evaluation, trustworthy AI and NLP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Sections"><div class="in">
+  <a class="me" href="#top">Angelina Vaganova</a>
+  <div class="links">
+    <a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <svg class="net" aria-hidden="true" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">
+    <g stroke="#8FB3D9" stroke-width="1.2" opacity=".28" fill="none" id="edges"></g>
+    <g fill="#8FB3D9" id="nodes"></g>
+  </svg>
+  <div class="in">
+    <div>
+      <h1>Angelina Vaganova</h1>
+      <p class="tag">Software engineer and data analyst applying to MS programs in Computer Science and Data Science &amp; AI. I study how we evaluate AI systems and decide when to trust them.</p>
+      <p class="int">ML evaluation · Trustworthy AI · NLP · Human-AI interaction</p>
+      <div class="btns">
+        <a class="btn main" href="https://github.com/einszwaidrei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/angelina-vaganova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+        <a class="btn" href="mailto:vangel1208@gmail.com">vangel1208@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="research">
+    <h2>Research</h2>
+    <p class="lead">Independent projects from 2026 with open-source code. Preprints are in preparation.</p>
+
+    <article class="paper">
+      <h3>Trust Calibration Benchmark: Evaluating Context-Appropriate LLM Confidence</h3>
+      <div class="meta">Independent research · 2026</div>
+      <p>Language models are used to make decisions, so a plausible answer is not enough: a model should sound as confident as the situation allows, and ask, warn or decline when it needs to.</p>
+      <ul>
+        <li>A risk- and ambiguity-aware benchmark of 120 labeled scenarios with custom metrics; 480 generations across four models, scored by an LLM judge that I checked against three human raters on 30 responses and re-ran on 120 responses for consistency.</li>
+        <li>All four models beat trivial baselines (0.78–0.82 vs. 0.64), yet similar overall scores hid different failures: overconfidence ranged from 9% to 24% and overcaution from 17% to 25%.</li>
+      </ul>
+      <div class="chips"><a href="trust-calibration.html">Read the full write-up</a><a href="https://github.com/einszwaidrei/trust-calibration-benchmark">Code</a></div>
+    </article>
+
+    <article class="paper">
+      <h3>Fairness–Accuracy Trade-offs Across Models and Mitigation Strategies</h3>
+      <div class="meta">Independent research · 2026</div>
+      <p>How much accuracy does a fairness intervention cost, and does the answer depend on the model it is applied to?</p>
+      <ul>
+        <li>Eight model–mitigation configurations on 67,016 ACSIncome records (Illinois, 2018), compared with several group fairness metrics, bootstrap confidence intervals and Pareto analysis.</li>
+        <li>Threshold optimization cut the true positive rate gap of Logistic Regression by 66% with under 0.5 pp accuracy loss, while exponentiated gradient widened the gap for Random Forest by 55%.</li>
+      </ul>
+      <div class="chips"><a href="fairness.html">Read the full write-up</a><a href="https://github.com/einszwaidrei/fairness-accuracy-tradeoffs">Code</a></div>
+    </article>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <article class="paper">
+      <h3>Knowledge Graph Extraction from Legal Documents</h3>
+      <div class="meta">Bachelor's thesis, Ural Federal University · industry client TriniData · 2025</div>
+      <ul>
+        <li>An end-to-end MVP that turned 594 Russian information security laws and regulations into a searchable, updatable Neo4j knowledge graph.</li>
+        <li>Built a 2,700-triplet training set and benchmarked five LLMs against a fine-tuned ruT5 model; prompt engineering improved semantic similarity by up to 60% for weaker models.</li>
+        <li>Refined 10,963 raw triplets into a 3,004-triplet knowledge base through seven-stage post-processing (embedding deduplication, UMAP–HDBSCAN clustering); ~80% recall in manual evaluation.</li>
+      </ul>
+      <div class="chips"><a href="https://github.com/einszwaidrei/triplet_model">Code</a><span>Thesis grade 90/100</span></div>
+    </article>
+    <article class="paper">
+      <h3>ESG Risk Detection from News</h3>
+      <div class="meta">Team project · client Sber · 2024</div>
+      <ul>
+        <li>Asynchronous scrapers for three news outlets and an LLM–ESGify pipeline that flagged ESG risks across ~3,500 environmental regulator articles; delivered risk heat maps to the client.</li>
+        <li>Found the limits of off-the-shelf ESGify on Russian-language news; five preprocessing strategies raised label precision from 35% to 77%. Presented at the Russian Regions in Focus of Change conference.</li>
+      </ul>
+    </article>
+    <article class="paper">
+      <h3>Mushroom Recognition App</h3>
+      <div class="meta">Team project · data analyst · 2022</div>
+      <p>Assembled a 6,000-image dataset of 9 mushroom species for an Android app with on-device classification; the model reached ~88% accuracy on a 600-image test set.</p>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="row"><div class="when">Nov 2025 – May 2026</div><div>
+      <h3>Junior Data Analyst</h3><div class="org">Social Fund of Russia · Data Quality and Operational Monitoring Unit · Tyumen</div>
+      <p>Built a Yandex DataLens dashboard monitoring 1,000–3,000 records a day, replacing manual checks that took five analysts 5–7.5 hours daily; it flagged 11 anomalies in its first two weeks, 7 confirmed, and became the unit's main monitoring tool. Designed 58 test scenarios for a benefits module and caught 15 defects before deployment.</p>
+    </div></div>
+    <div class="row"><div class="when">Mar – Jun 2025</div><div>
+      <h3>Business Analyst Intern</h3><div class="org">NAUMEN · IT Automation and Service Management · Yekaterinburg</div>
+      <p>Delivered an end-to-end ITSM configuration for a client: 12 business and 25 system requirements, the technical specification and the platform setup, plus 40+ Groovy scripts learned on the job.</p>
+    </div></div>
+    <div class="row"><div class="when">2023 – 2026</div><div>
+      <h3>Organizer</h3><div class="org">BEST — Board of European Students of Technology, Local Group Yekaterinburg</div>
+      <p>Led a 7-person team that secured about a third of a training week's budget in sponsorship for ~130 students from four universities; coordinated 22 international participants of an engineering course at INSA Lyon.</p>
+    </div></div>
+    <div class="row"><div class="when">2021 – 2024</div><div>
+      <h3>Math Tutor</h3><div class="org">Self-employed</div>
+      <p>Prepared five high school students for the advanced national math exam (all scored 70+/100) and tutored first-year university students.</p>
+    </div></div>
+  </section>
+
+  <section id="education">
+    <h2>Education &amp; awards</h2>
+    <div class="row"><div class="when">2021 – 2025</div><div>
+      <h3>B.S. in Software Engineering with Honors</h3><div class="org">Ural Federal University, Yekaterinburg</div>
+      <p>GPA 3.96/4.0 · top 0.1% (2021–22) and top 0.5% (2022–24) of ~33,000 students. Coursework in probability and statistics, discrete mathematics, algorithms, machine learning, deep learning and neural network programming.</p>
+    </div></div>
+    <div class="row"><div class="when">2023 – 2026</div><div>
+      <h3>Short programs</h3><div class="org">Université libre de Bruxelles · Politecnico di Torino · University of Helsinki (online)</div>
+      <p>Responsible Data Science (Brussels, 2024), Space Economy (Turin, 2023), Ethics of AI (Helsinki, in progress).</p>
+    </div></div>
+    <div class="row"><div class="when">2021 – 2022</div><div>
+      <h3>Awards</h3>
+      <p>Talented First-Year Student Scholarship — one of 200 recipients among 12,876 incoming students. 3rd place, 24-hour UrFU hackathon (UDV Group case), 2022.</p>
+    </div></div>
+    <div class="row"><div class="when">Tests</div><div>
+      <p style="margin:0">TOEFL iBT 5.5 / 6 (May 2026)</p>
+    </div></div>
+  </section>
+
+  <section id="skills">
+    <h2>Tools</h2>
+    <div class="skills">
+      <div><h3>Languages</h3><p>Python, SQL, Java, C#, JavaScript, Groovy</p></div>
+      <div><h3>ML &amp; NLP</h3><p>PyTorch, Hugging Face Transformers, Sentence Transformers, scikit-learn, Fairlearn, LangChain</p></div>
+      <div><h3>Data &amp; infrastructure</h3><p>pandas, NumPy, UMAP, HDBSCAN, Neo4j, Docker, Git, Yandex Cloud, DataLens</p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact"><div class="in">
+  <a href="mailto:vangel1208@gmail.com">vangel1208@gmail.com</a>
+  <a href="https://github.com/einszwaidrei">GitHub</a>
+  <a href="https://www.linkedin.com/in/angelina-vaganova">LinkedIn</a>
+  <span class="copy">Tyumen, Russia · updated November 2026</span>
+</div></footer>
+
+<script>
+{
+  const N=[[90,80],[230,150],[170,300],[360,110],[470,230],[330,360],[600,70],[640,300],[760,190],[880,90],[930,330],[1050,180],[1140,60],[1120,360],[520,390],[40,250]];
+  const E=[[0,1],[1,2],[1,3],[3,4],[2,5],[4,5],[3,6],[4,7],[6,8],[7,8],[8,9],[8,10],[9,11],[10,11],[11,12],[11,13],[5,14],[7,14],[0,15],[2,15],[6,9]];
+  const big=new Set([4,8,11]);
+  document.getElementById('edges').innerHTML=E.map(([a,b])=>`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`).join('');
+  document.getElementById('nodes').innerHTML=N.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${big.has(i)?7:4}" opacity="${big.has(i)?.75:.45}"/>`+(i===8?`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#8FB3D9" stroke-width="1.2" opacity=".4"/>`:'')).join('');
+}
+</script>
+</body>
+</html>

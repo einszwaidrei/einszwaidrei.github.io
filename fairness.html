@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairness–Accuracy Trade-offs</title>
+<meta name="description" content="An empirical comparison of bias mitigation strategies and fairness–accuracy trade-offs on ACSIncome. Independent research by Angelina Vaganova.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Sections"><div class="in">
+  <a class="me" href="index.html">Angelina Vaganova</a>
+  <div class="links">
+    <a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero phero">
+  <div class="in">
+    <div>
+      <a class="back" href="index.html#research">← All research</a>
+      <h1>Fairness–Accuracy Trade-offs Across Models and Mitigation Strategies</h1>
+      <p class="tag">Can bias-mitigation methods improve fairness without substantially sacrificing predictive accuracy, and do they work equally well across different machine learning models?</p>
+      <span class="status">Independent research · 2026 · preprint in preparation</span>
+      <div class="btns">
+        <a class="btn main" href="https://github.com/einszwaidrei/fairness-accuracy-tradeoffs">Code and notebooks on GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tldr">
+    <h2>In short</h2>
+    <ul>
+      <li>Two classifiers × four strategies (a baseline and three bias mitigation methods), evaluated on 67,016 records from ACSIncome, Illinois 2018.</li>
+      <li>Threshold optimization cut the equal opportunity gap of Logistic Regression by 66% (0.034 → 0.012) for under 0.5 pp of accuracy.</li>
+      <li>No strategy won everywhere: exponentiated gradient helped Logistic Regression but widened the gap for Random Forest by 55%, and reweighing mainly improved other fairness metrics.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2>Question</h2>
+    <div class="prose">
+      <p>Fairness interventions are often presented as a fixed price paid in accuracy. In practice the price, and even the benefit, may depend on the model the intervention is applied to and on which fairness criterion is measured. This project compares mitigation strategies side by side to see how much those choices matter.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Setup</h2>
+    <div class="dims">
+      <div class="dim"><b>67,016</b><span>ACSIncome records (ACS 2018, Illinois), via Folktables</span></div>
+      <div class="dim"><b>60 / 20 / 20</b><span>train, validation and held-out test split, seed 42</span></div>
+      <div class="dim"><b>2 × 4</b><span>Logistic Regression and Random Forest × four strategies</span></div>
+      <div class="dim"><b>5</b><span>metrics: accuracy, balanced accuracy and three group gaps</span></div>
+    </div>
+    <div class="prose">
+      <p>The task is predicting whether annual income exceeds $50,000 from nine features. The protected attribute is sex: it is excluded from the predictive features and kept only for evaluation and for methods that need group information.</p>
+      <ul>
+        <li><strong>Baseline:</strong> no fairness intervention.</li>
+        <li><strong>Reweighing:</strong> sample weights adjusted by group and label frequencies.</li>
+        <li><strong>Threshold optimization:</strong> group-specific decision thresholds after training.</li>
+        <li><strong>Exponentiated gradient:</strong> training under a fairness constraint with a reduction-based method.</li>
+      </ul>
+      <p>Fairness is measured as the equal opportunity difference (EOD, gap in true positive rates), the demographic parity difference and the false positive rate gap. Uncertainty is shown with bootstrap confidence intervals, and trade-offs with a Pareto analysis of accuracy against EOD.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <div class="chart">
+      <div class="cap">Equal opportunity gap on the held-out test set</div>
+      <div class="note">Lower is better. Bars are scaled to 0.035.</div>
+      <div class="bar"><span>LR · Baseline</span><div class="track"><div class="fill b" style="width:97.7%"></div></div><span class="val">0.034</span></div>
+      <div class="bar"><span>LR · Reweighing</span><div class="track"><div class="fill" style="width:89.1%"></div></div><span class="val">0.031</span></div>
+      <div class="bar"><span>LR · Threshold</span><div class="track"><div class="fill" style="width:33.4%"></div></div><span class="val">0.012</span></div>
+      <div class="bar"><span>LR · Exp. gradient</span><div class="track"><div class="fill" style="width:44.3%"></div></div><span class="val">0.016</span></div>
+      <div class="bar"><span>RF · Baseline</span><div class="track"><div class="fill b" style="width:51.4%"></div></div><span class="val">0.018</span></div>
+      <div class="bar"><span>RF · Reweighing</span><div class="track"><div class="fill" style="width:33.7%"></div></div><span class="val">0.012</span></div>
+      <div class="bar"><span>RF · Threshold</span><div class="track"><div class="fill" style="width:22.9%"></div></div><span class="val">0.008</span></div>
+      <div class="bar"><span>RF · Exp. gradient</span><div class="track"><div class="fill c" style="width:79.7%"></div></div><span class="val">0.028</span></div>
+    </div>
+
+    <div class="scroll">
+      <table class="data">
+        <thead><tr><th>Model</th><th>Strategy</th><th class="n">Accuracy</th><th class="n">Bal. acc.</th><th class="n">EOD</th><th class="n">DPD</th><th class="n">FPR gap</th></tr></thead>
+        <tbody>
+          <tr><td>Logistic Regression</td><td>Baseline</td><td class="n">0.808</td><td class="n">0.794</td><td class="n">0.034</td><td class="n">0.139</td><td class="n">0.051</td></tr>
+          <tr><td>Logistic Regression</td><td>Reweighing</td><td class="n">0.806</td><td class="n">0.791</td><td class="n">0.031</td><td class="n">0.091</td><td class="n">0.013</td></tr>
+          <tr class="hl"><td>Logistic Regression</td><td>Threshold optimization</td><td class="n">0.803</td><td class="n">0.801</td><td class="n">0.012</td><td class="n">0.127</td><td class="n">0.042</td></tr>
+          <tr><td>Logistic Regression</td><td>Exponentiated gradient</td><td class="n">0.807</td><td class="n">0.792</td><td class="n">0.016</td><td class="n">0.125</td><td class="n">0.040</td></tr>
+          <tr><td>Random Forest</td><td>Baseline</td><td class="n">0.793</td><td class="n">0.775</td><td class="n">0.018</td><td class="n">0.122</td><td class="n">0.043</td></tr>
+          <tr><td>Random Forest</td><td>Reweighing</td><td class="n">0.794</td><td class="n">0.776</td><td class="n">0.012</td><td class="n">0.102</td><td class="n">0.028</td></tr>
+          <tr><td>Random Forest</td><td>Threshold optimization</td><td class="n">0.786</td><td class="n">0.790</td><td class="n">0.008</td><td class="n">0.105</td><td class="n">0.024</td></tr>
+          <tr><td>Random Forest</td><td>Exponentiated gradient</td><td class="n">0.795</td><td class="n">0.777</td><td class="n">0.028</td><td class="n">0.126</td><td class="n">0.043</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <p><strong>Threshold optimization reduced the equal opportunity gap for both classifiers.</strong> For Logistic Regression it fell from 0.034 to 0.012 while accuracy moved from 0.808 to 0.803.</p>
+      <p><strong>Exponentiated gradient depends on the model.</strong> It kept Logistic Regression's accuracy at 0.807 with a gap of 0.016, but for Random Forest the gap grew from 0.018 to 0.028.</p>
+      <p><strong>Metrics disagree.</strong> Reweighing barely changed Logistic Regression's equal opportunity gap, yet cut its demographic parity gap from 0.139 to 0.091 and its false positive rate gap from 0.051 to 0.013. Improving one fairness metric does not guarantee improving the others.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why it matters</h2>
+    <div class="prose">
+      <p>The findings show why fairness interventions should be evaluated empirically rather than assumed to improve model behavior. Fairness is not a single score, and mitigation is not a guaranteed improvement. Reliable evaluation means examining predictive performance and several fairness criteria together, particularly when machine learning systems may influence consequential decisions.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What this means in practice</h2>
+    <div class="prose">
+      <p>The choice of mitigation should follow the application: which errors are costly, which fairness criterion matters, and how much accuracy can be traded. Where equal opportunity is the priority, threshold optimization offered the best trade-off here; where accuracy matters most, exponentiated gradient was a reasonable option for Logistic Regression. No single strategy was best across models and metrics, and these results are not recommendations for lending, hiring or other high-stakes decisions.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Limitations</h2>
+    <div class="prose">
+      <ul>
+        <li>Group fairness metrics describe differences in outcomes; they do not establish discriminatory causation or settle which criterion should be prioritized.</li>
+        <li>The Pareto frontier describes the evaluated configurations and does not imply statistical separation between nearby points.</li>
+        <li>One state and one year (Illinois, 2018), one protected attribute and two classifiers; results may not generalize to other populations or deployment settings.</li>
+      </ul>
+      <p><a class="more" href="https://github.com/einszwaidrei/fairness-accuracy-tradeoffs">Notebooks, figures and research log on GitHub →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact"><div class="in">
+  <a href="mailto:vangel1208@gmail.com">vangel1208@gmail.com</a>
+  <a href="https://github.com/einszwaidrei">GitHub</a>
+  <a href="https://www.linkedin.com/in/angelina-vaganova">LinkedIn</a>
+  <span class="copy">Tyumen, Russia · updated November 2026</span>
+</div></footer>
+</body>
+</html>

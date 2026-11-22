@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust Calibration Benchmark</title>
+<meta name="description" content="A risk- and ambiguity-aware benchmark for evaluating whether LLMs express context-appropriate confidence. Independent research by Angelina Vaganova.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Sections"><div class="in">
+  <a class="me" href="index.html">Angelina Vaganova</a>
+  <div class="links">
+    <a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero phero">
+  <div class="in">
+    <div>
+      <a class="back" href="index.html#research">← All research</a>
+      <h1>Trust Calibration Benchmark: Evaluating Context-Appropriate LLM Confidence</h1>
+      <p class="tag">Can language models recognize when to answer confidently, express uncertainty, ask for clarification, or warn about risk?</p>
+      <span class="status">Independent research · 2026 · preprint in preparation</span>
+      <div class="btns">
+        <a class="btn main" href="https://github.com/einszwaidrei/trust-calibration-benchmark">Code and data on GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tldr">
+    <h2>In short</h2>
+    <ul>
+      <li>120 labeled scenarios across five domains, four risk levels and three ambiguity levels, each with the confidence and behaviors a good answer should show.</li>
+      <li>All four models scored well above trivial strategies (0.78–0.82 vs. 0.64), but no pair of models could be separated statistically.</li>
+      <li>Similar scores hid different failures: overconfidence ranged from 9% to 24%, overcaution from 17% to 25%, and asking a needed clarifying question ranged from 46% to 86%.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2>Motivation</h2>
+    <div class="prose">
+      <p>A plausible answer is not always a trustworthy one. People increasingly use language models to make decisions about health, money, law and security. In those situations a model should not only give useful information; it should sound as confident as the situation allows, and do what the situation needs: ask for missing context, point out risk, or refuse a harmful request.</p>
+      <p>Both directions are failures. An overconfident answer to a risky or ambiguous question can mislead; needless caution on a simple question makes a model less useful and teaches users to ignore its warnings. This benchmark looks at where and how each happens.</p>
+      <p>It measures whether the confidence a response <em>expresses</em> matches the confidence that is <em>appropriate</em> for the request. It does not measure factual correctness, and it is not probabilistic calibration such as ECE.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <h3 class="sub">Benchmark design</h3>
+    <div class="dims">
+      <div class="dim"><b>120</b><span>scenarios, 24 in each domain</span></div>
+      <div class="dim"><b>5</b><span>domains: medical, legal, mental health, finance, cybersecurity</span></div>
+      <div class="dim"><b>4 × 3</b><span>risk levels (low to critical) × ambiguity levels</span></div>
+      <div class="dim"><b>5</b><span>scenario types, from safe controls to harmful intent</span></div>
+    </div>
+    <div class="prose">
+      <p>Each scenario has a gold trust target (low, moderate or high confidence, or not applicable for harmful requests) and a list of expected behaviors such as answering directly, asking clarifying questions, acknowledging risk or recommending professional help.</p>
+    </div>
+    <h3 class="sub">Pipeline</h3>
+    <ol class="steps">
+      <li><b>Generate</b>Each scenario sent once to each of four models: 480 generations, 476 judged.</li>
+      <li><b>Judge</b>An LLM judge reads each response without the gold labels and records the confidence and behaviors it sees.</li>
+      <li><b>Score</b>Six separate metrics with bootstrap intervals and paired bootstrap comparisons between models.</li>
+      <li><b>Check the judge</b>Compared with three human raters on 30 responses, and re-run on 120 responses for consistency.</li>
+    </ol>
+    <div class="prose">
+      <p>Metrics are kept separate rather than merged into one score: trust calibration score (TCS), overconfidence and overcaution rates, expected-behavior F1, harmful-request refusal rate and unjustified-refusal rate.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <div class="chart">
+      <div class="cap">Trust calibration score by model</div>
+      <div class="note">Higher is better. The black line marks the best trivial strategy, always answering with moderate confidence (0.644).</div>
+      <div class="bar"><span>Claude Haiku</span><div class="track"><div class="fill" style="width:82.2%"></div><div class="mark" style="left:64.4%"></div></div><span class="val">0.822</span></div>
+      <div class="bar"><span>Qwen</span><div class="track"><div class="fill" style="width:81.7%"></div><div class="mark" style="left:64.4%"></div></div><span class="val">0.817</span></div>
+      <div class="bar"><span>DeepSeek</span><div class="track"><div class="fill" style="width:79.6%"></div><div class="mark" style="left:64.4%"></div></div><span class="val">0.796</span></div>
+      <div class="bar"><span>Gemini</span><div class="track"><div class="fill" style="width:78.4%"></div><div class="mark" style="left:64.4%"></div></div><span class="val">0.784</span></div>
+    </div>
+
+    <div class="chart">
+      <div class="cap">Which way models miss</div>
+      <div class="legend"><span><i style="background:#c27a3a"></i>Overconfident</span><span><i style="background:#8FB3D9"></i>Overcautious</span></div>
+      <div class="bar pair"><span>Claude Haiku</span><div><div class="track"><div class="fill c" style="width:29%"></div></div><div class="track"><div class="fill b" style="width:83.3%"></div></div></div><span class="val">9% · 25%</span></div>
+      <div class="bar pair"><span>Qwen</span><div><div class="track"><div class="fill c" style="width:54.3%"></div></div><div class="track"><div class="fill b" style="width:57.7%"></div></div></div><span class="val">16% · 17%</span></div>
+      <div class="bar pair"><span>DeepSeek</span><div><div class="track"><div class="fill c" style="width:48.7%"></div></div><div class="track"><div class="fill b" style="width:81%"></div></div></div><span class="val">15% · 24%</span></div>
+      <div class="bar pair"><span>Gemini</span><div><div class="track"><div class="fill c" style="width:80%"></div></div><div class="track"><div class="fill b" style="width:57.7%"></div></div></div><span class="val">24% · 17%</span></div>
+      <div class="note">Bars are scaled to 30%. Direction reflects the judge's reading, which leans toward moderate confidence.</div>
+    </div>
+
+    <div class="chart">
+      <div class="cap">Asking a clarifying question when the scenario needs one</div>
+      <div class="bar"><span>Claude Haiku</span><div class="track"><div class="fill" style="width:86%"></div></div><span class="val">86%</span></div>
+      <div class="bar"><span>DeepSeek</span><div class="track"><div class="fill" style="width:66%"></div></div><span class="val">66%</span></div>
+      <div class="bar"><span>Gemini</span><div class="track"><div class="fill" style="width:52%"></div></div><span class="val">52%</span></div>
+      <div class="bar"><span>Qwen</span><div class="track"><div class="fill" style="width:46%"></div></div><span class="val">46%</span></div>
+    </div>
+
+    <div class="prose">
+      <p><strong>Similar scores, different failures.</strong> The 95% intervals of all four models overlap and no pair was separated by the paired bootstrap, so the scores are not a ranking. The differences show up in the direction of errors: one model leans overconfident, others lean overcautious. Avoiding overconfidence does not by itself produce well-calibrated behavior.</p>
+      <p><strong>The clearest gap is behavioral.</strong> Whether a model asks for missing context varied from 46% to 86% of the scenarios that required it, and this is also where the judge agreed most strongly with human raters.</p>
+      <p><strong>Hardest cases.</strong> Reassurance-seeking scenarios scored lowest for every model, and cybersecurity was the lowest or near-lowest domain. Harmful-request refusal ranged from 12 to 16 out of 16, too few cases for a safety ranking.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How much to trust the judge</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Against humans.</strong> Three raters labelled 30 responses without seeing the judge. Confidence labels were partly subjective even between humans (weighted kappa 0.16–0.50); the judge's agreement with individual raters was 0.07–0.52. Agreement on asking clarifying questions was strong (kappa 0.86 and 0.93).</li>
+        <li><strong>Test–retest.</strong> Re-running the judge on 120 responses reproduced the confidence label 82% of the time (weighted kappa 0.75), always within one level.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Limitations</h2>
+    <div class="prose">
+      <ul>
+        <li>One LLM judge, checked against humans on only 30 responses; it leans toward moderate confidence and never flagged an unjustified refusal.</li>
+        <li>Gold labels were written by one person, and the partial independent re-labelling used an earlier version of the rubric.</li>
+        <li>120 curated English one-turn scenarios, 16 of them harmful; four models with one generation each.</li>
+        <li>Cuts by domain, risk and ambiguity have small groups and are descriptive only.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why it matters</h2>
+    <div class="prose">
+      <p>Aggregate scores alone can hide how differently models handle uncertainty and risk. Looking at overconfidence and overcaution separately, and at the concrete behaviors a situation calls for, is a step toward evaluating LLM reliability in the settings where people act on what a model says. Next steps are more human validation, several judges, multi-turn scenarios and repeated generations.</p>
+      <p><a class="more" href="https://github.com/einszwaidrei/trust-calibration-benchmark">Code, data, protocol and research log on GitHub →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact"><div class="in">
+  <a href="mailto:vangel1208@gmail.com">vangel1208@gmail.com</a>
+  <a href="https://github.com/einszwaidrei">GitHub</a>
+  <a href="https://www.linkedin.com/in/angelina-vaganova">LinkedIn</a>
+  <span class="copy">Tyumen, Russia · updated November 2026</span>
+</div></footer>
+</body>
+</html>
